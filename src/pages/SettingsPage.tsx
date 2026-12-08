@@ -4,7 +4,7 @@ import { api } from '../lib/api';
 import { Settings } from '../types';
 import { cn } from '../lib/utils';
 
-export default function SettingsPage({ onLocked }: { onLocked: () => void }) {
+export default function SettingsPage({ onLocked }: { onLocked?: () => void }) {
   const [s, setS] = useState<Settings | null>(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -45,7 +45,7 @@ export default function SettingsPage({ onLocked }: { onLocked: () => void }) {
       setPwCurrent(''); setPwNext('');
     } catch (e: any) {
       setPwMsg({ ok: false, text: e?.message || 'เปลี่ยนไม่สำเร็จ' });
-      if (e?.status === 401) onLocked();
+      if (e?.status === 401) onLocked?.();
     }
   };
 

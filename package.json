@@ -1,12 +1,42 @@
 {
   "name": "nb-smart-bill-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
     "lint": "tsx .runtime/tsx-cli.mjs node_modules/typescript/bin/tsc --noEmit",
-    "test": "tsx tests/domain.test.ts"
+    "test": "tsx tests/domain.test.ts",
+    "desktop:bundle": "node desktop/build-main.mjs",
+    "desktop:exe": "node desktop/build-main.mjs && electron-builder --win"
+  },
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "th.nicheblooms.smartbillhub",
+    "productName": "NicheBlooms Smart Bill",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "package.json",
+      "desktop/main.cjs",
+      "desktop/server-bundle.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "dist"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "NicheBlooms Smart Bill"
+    }
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
@@ -14,6 +44,9 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   },
@@ -31,5 +64,8 @@
     "recharts": "^3.10.1",
     "tailwind-merge": "^3.7.0",
     "vite": "^8.3.5"
+  },
+  "overrides": {
+    "minimatch": "11.0.9"
   }
 }
